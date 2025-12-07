@@ -5,8 +5,6 @@ An end-to-end machine learning project that forecasts stock and asset prices usi
 
 _(Needless to say it's for illustrative purposes and not financial advice)._
 
-**Live Application**: This project is hosted on a Hostinger VPS, runs every morning at 9am UTC and is accessible at [portfolio-optimisation.com](https://portfolio-optimisation.com)
-
 **Presentation Slides**: [Here](https://gamma.app/docs/Prophet-Forecasting-for-Portfolio-Optimisation-7qsgynwy1h5x3it) are slides to accompany this project.
 
 ## Components
@@ -79,18 +77,27 @@ Optimal Portfolio Weights
     ↓
 Results Saved to Supabase
     ↓
-Streamlit Dashboard Hosted on Hostinger VPS
+Streamlit Dashboard (Local or Cloud)
 ```
 ## Installation
 
 ### Standard Installation
 
 ```bash
-# Install dependencies using Poetry
-make install-dev
+# Create and activate virtual environment
+python -m venv venv
 
-# Or manually
-poetry install
+# Activate virtual environment
+# On Windows:
+venv\Scripts\activate
+# On macOS/Linux:
+# source venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Or using Makefile
+make install-dev
 ```
 
 ### Requirements
@@ -98,21 +105,17 @@ poetry install
 - Python 3.12+
   - I recommend installing through [PyEnv](https://github.com/pyenv/pyenv)
   - PyEnv can be installed through [Brew](https://brew.sh/).
-- Poetry
-  - [Basic usage](https://python-poetry.org/docs/basic-usage/)
-- CircleCI account
-  - [Setup guide](https://circleci.com/blog/setting-up-continuous-integration-with-github/)
+- pip (comes with Python)
 - Supabase account and project
   - [Starting guide](https://supabase.com/docs/guides/getting-started)
-- [Hostinger VPS](https://www.hostinger.com/vps-hosting)
-  - [Guide to deploying a Streamlit App on Hostinger VPS](https://egorhowell.notion.site/Streamlit-Deployment-Guide-on-Hostinger-VPS-2ad2dbb15bea808c9683f6da61e3a4e8?source=copy_link)
 
 ## Usage
 
 ### Basic Usage
 
 ```bash
-poetry run python -m src.main
+# Make sure virtual environment is activated
+python -m src.main
 ```
 
 Or using the Makefile:
@@ -162,7 +165,8 @@ print(f"Prediction Date: {result['prediction_date']}")
 The Streamlit dashboard reads from Supabase to display historical predictions, portfolio weights, and performance metrics:
 
 ```bash
-poetry run streamlit run src/streamlit_app.py
+# Make sure virtual environment is activated
+streamlit run src/streamlit_app.py
 ```
 
 Or using the Makefile:

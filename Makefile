@@ -1,24 +1,24 @@
 .PHONY: install install-dev lint format type-check test clean run dashboard
 
 install:
-	poetry install --no-dev
+	pip install -r requirements.txt
 
 install-dev:
-	poetry install
+	pip install -r requirements.txt
 
 lint:
-	poetry run ruff check src tests
-	poetry run black --check src tests
+	ruff check src tests
+	black --check src tests
 
 format:
-	poetry run ruff check --fix src tests
-	poetry run black src tests
+	ruff check --fix src tests
+	black src tests
 
 type-check:
-	poetry run mypy src
+	mypy src
 
 test:
-	poetry run pytest
+	pytest
 
 clean:
 	find . -type d -name "__pycache__" -exec rm -r {} +
@@ -35,8 +35,8 @@ clean:
 check: format lint type-check test
 
 run:
-	poetry run python -m src.main
+	python -m src.main
 
 dashboard:
-	poetry run streamlit run src/streamlit_app.py
+	streamlit run src/streamlit_app.py
 
