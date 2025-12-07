@@ -103,8 +103,6 @@ make install-dev
 ### Requirements
 
 - Python 3.12+
-  - I recommend installing through [PyEnv](https://github.com/pyenv/pyenv)
-  - PyEnv can be installed through [Brew](https://brew.sh/).
 - pip (comes with Python)
 - Supabase account and project
   - [Starting guide](https://supabase.com/docs/guides/getting-started)
